@@ -9,6 +9,8 @@ export const config = {
         isProd: env.NODE_ENV === "production",
         isTest: env.NODE_ENV === "test",
     },
-    // database: {},
+    database: {
+        database_url : env.DATABASE_URL
+    },
     // jwt, redis, email 
 } as const;

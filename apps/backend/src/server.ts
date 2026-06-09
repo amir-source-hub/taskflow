@@ -2,11 +2,18 @@
 // import app
 import app from "./app";
 import { config } from "./config";
+import { connectDatabase } from "./database/connection";
+import { logger } from "./shared/logger";
 
-// read port 
-const PORT = config.server.PORT || 5000;
+async function bootstrap(): Promise<void> {
+  await connectDatabase();
 
-// start server
-app.listen(config.server.PORT, () => {
-    console.log(`Server running on port ${PORT}: http://localhost:${PORT}`);
+  app.listen(config.server.PORT, () => {
+    logger.info(`Server running on http://localhost:${config.server.PORT}`);
+  });
+}
+
+bootstrap().catch((err) => {
+  logger.error(`Fatal error during startup: ${err}`);
+  process.exit(1);
 });

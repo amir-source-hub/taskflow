@@ -1,21 +1,22 @@
 import "dotenv/config";
-import { ECDH } from "node:crypto";
 import { z } from "zod";
+import { logger } from "../shared/logger";
 
 
 const envSchema = z.object({
     NODE_ENV : z.enum(["development", "production", "test"]).default("development"),
     PORT : z.coerce.number().default(5000),
+    DATABASE_URL : z.string().min(1)
 })
 
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
-    console.log("❌ Invalid environment variables:\n");
+    logger.error("❌ Invalid environment variables:\n");
     parsed.error.issues.forEach((issue) => {
         console.error(`  ${issue.path.join(".")}: ${issue.message}`);
     });
-    console.error("\nServer cannot start. Fix your .env file.\n");
+    logger.error("\nServer cannot start. Fix your .env file.\n");
     process.exit(1);
 }
 
