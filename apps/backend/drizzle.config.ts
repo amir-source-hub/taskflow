@@ -1,5 +1,4 @@
 import { defineConfig } from "drizzle-kit";
-import { config } from "./src/config"
 import "dotenv/config"
 
 
