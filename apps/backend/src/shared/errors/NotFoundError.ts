@@ -1,4 +1,3 @@
-import { appendFile } from "node:fs";
 import { AppError } from "./AppError";
 
 export class NotFoundError extends AppError {
