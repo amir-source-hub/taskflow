@@ -1,4 +1,5 @@
 export * from "./RegisterUserUseCase"
 export * from "./ResetPasswordUseCase"
-export * from "./verifyEmailUseCase"
+export * from "./VerifyEmailUseCase"
 export * from "./ForgotPasswordUseCase"
+export * from "./LoginUseCase"

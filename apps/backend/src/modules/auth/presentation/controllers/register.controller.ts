@@ -4,20 +4,17 @@ import { ValidationError } from "../../../../shared/errors";
 import { asyncHandler } from "../../../../shared/middleware/async-hanlder.middleware";
 import { ApiResponse } from "../../../../shared/utils/ApiResponse";
 
-import { registerUserUseCase, VerifyEmailUseCase, ResetPasswordUseCase, ForgotPasswordUseCase } from "../../application/use-cases";
+import { registerUserUseCase, VerifyEmailUseCase, ResetPasswordUseCase, ForgotPasswordUseCase, LoginUseCase } from "../../application/use-cases";
 
 import { BcryptPasswordHasher } from "../../infrastructure/providers/BcryptPasswordHasher";
 import { JwtTokenService } from "../../infrastructure/providers/JwtTokenService";
 
 import { ResendEmailService } from "../../infrastructure/services/ResendEmailService";
 
-import { DrizzleEmailVerification } from "../../infrastructure/repositories/DrizzleEmailVerificationRepository";
-import { DrizzlePasswordResetRepository } from "../../infrastructure/repositories/DrizzlePasswordResetRepositpry";
-import { DrizzleUserRepository } from "../../infrastructure/repositories/DrizzleUserRepository";
+import { DrizzleEmailVerification, DrizzleSessionRepository, DrizzlePasswordResetRepository, DrizzleUserRepository } from "../../infrastructure/repositories";
 
 
-import { registerSchema, verifySchema, resetSchema, forgotSchema } from "../schemas";
-import { DrizzleSessionRepository } from "../../infrastructure/repositories/DrizzleSessionRepository";
+import { registerSchema, verifySchema, resetSchema, forgotSchema, loginSchema } from "../schemas";
 
 
 
@@ -33,7 +30,7 @@ const registerUseCase = new registerUserUseCase(userRepository, passwordHasher, 
 const verifyEmailUseCase = new VerifyEmailUseCase(emailVerification, userRepository);
 const resetPassword = new ResetPasswordUseCase(passwordReset, userRepository, passwordHasher);
 const forgotPassword = new ForgotPasswordUseCase(userRepository, passwordReset, emailService);
-
+const loginUseCase = new LoginUseCase(userRepository, passwordHasher, jwtToken, sessionRepository)
 
 export const authController = {
     register : asyncHandler( async(req: Request, res:Response) => {
@@ -73,4 +70,15 @@ export const authController = {
         
         ApiResponse.success(res, null, "Password reset Successfully!")
     }), 
+
+    login: asyncHandler(async(req: Request, res:Response) => {
+        const parsed = loginSchema.safeParse(req.body);
+        if (!parsed.success) throw new ValidationError(parsed.error.issues[0].message);
+
+        const userAgent = req.headers["user-agent"];
+        const ipAddress = req.ip;
+        const loginResult = await loginUseCase.login(parsed.data, userAgent, ipAddress);
+
+        ApiResponse.success(res, loginResult, "Login successful.");
+    })
 } 
