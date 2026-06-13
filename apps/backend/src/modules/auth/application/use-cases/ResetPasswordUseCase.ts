@@ -4,6 +4,7 @@ import { User } from "../../../../database/schema";
 import { InvalidTokenError } from "../../infrastructure/errors/AuthErrors.errors";
 import { IPasswordHasher, IUserRepository, IPasswordReset } from "../../infrastructure/interfaces";
 import { ResetPasswordDTO } from "../dto";
+import { hashToken } from "../../../../shared/crypto";
 
 export class ResetPasswordUseCase {
     constructor(
@@ -13,7 +14,7 @@ export class ResetPasswordUseCase {
     ) {}
 
     async reset(dto: ResetPasswordDTO) :Promise<void> {
-        const tokenHash = crypto.createHash("sha256").update(dto.token).digest("hex");
+        const tokenHash = hashToken(dto.token);
 
         const stored = await this.passwordReset.findPasswordResetToken(tokenHash);
         if (!stored) throw new InvalidTokenError();

@@ -1,0 +1,15 @@
+import crypto from "crypto";
+
+export function generateRandomToken(bytes: number = 32): string {
+  return crypto.randomBytes(bytes).toString("hex");
+}
+
+export function hashToken(token: string): string {
+  return crypto.createHash("sha256").update(token).digest("hex");
+}
+
+export function generateTokenPair(): { rawToken: string; tokenHash: string } {
+  const rawToken  = generateRandomToken();
+  const tokenHash = hashToken(rawToken);
+  return { rawToken, tokenHash };
+}

@@ -4,6 +4,7 @@ import { RegisterDTO, RegisterResult } from "../dto/RegisterDTO";
 import { EmailAlreadyExistsError } from "../../infrastructure/errors/AuthErrors.errors";
 import { IEmailVerification } from "../../infrastructure/interfaces/IEmailVerification";
 import { logger } from "../../../../shared/logger";
+import { generateTokenPair, hashToken } from "../../../../shared/crypto";
 
 export class registerUserUseCase  {
     constructor(
@@ -25,16 +26,15 @@ export class registerUserUseCase  {
         logger.info(`User registered: ${user.id}`);
 
         // Email verification token
-        const rawToken  = crypto.randomBytes(32).toString("hex");
-        const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
-        await this.emailVerification.createVerificationToken(user.id, tokenHash);
-        await this.emailService.sendVerificationEmail(user.email, rawToken);        
+        const { rawToken: rawVerificationToken, tokenHash: verificationTokenHash } = generateTokenPair();
+        await this.emailVerification.createVerificationToken(user.id, verificationTokenHash);
+        await this.emailService.sendVerificationEmail(user.email, rawVerificationToken);        
 
         // JWT tokens
         const accessToken  = this.tokenService.generateAccessToken({ userId: user.id, email: user.email });
         const refreshToken = this.tokenService.generateRefreshToken({ userId: user.id, email: user.email });
 
-        const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
+        const refreshTokenHash = hashToken(refreshToken);
         await this.sessionRepository.createSession(user.id, refreshTokenHash, userAgent, ipAddress);
 
 

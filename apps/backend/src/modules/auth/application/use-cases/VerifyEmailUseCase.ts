@@ -6,6 +6,7 @@ import { InvalidTokenError } from "../../infrastructure/errors/AuthErrors.errors
 import { IUserRepository } from "../../infrastructure/interfaces";
 import { logger } from "../../../../shared/logger";
 import { VerifyEmailDTO } from "../dto/VerifyEmailDTO";
+import { hashToken } from "../../../../shared/crypto";
 
 export class VerifyEmailUseCase {
     constructor(
@@ -14,7 +15,7 @@ export class VerifyEmailUseCase {
     ) {}
 
     async verify(dto: VerifyEmailDTO) :Promise<void> {
-        const tokenHash = crypto.createHash("sha256").update(dto.token).digest("hex");
+        const tokenHash = hashToken(dto.token);
 
         const stored = await this.emailVerification.findVerificationToken(tokenHash);
         if (!stored) throw new InvalidTokenError();

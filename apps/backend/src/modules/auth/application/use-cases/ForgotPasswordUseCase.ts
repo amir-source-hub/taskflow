@@ -1,3 +1,4 @@
+import { generateTokenPair } from "../../../../shared/crypto";
 import { logger } from "../../../../shared/logger";
 import { InvalidCredentialsError } from "../../infrastructure/errors/AuthErrors.errors";
 import { IEmailService, IPasswordReset, IUserRepository } from "../../infrastructure/interfaces";
@@ -15,8 +16,8 @@ export class ForgotPasswordUseCase {
         const user  = await this.userRepository.findByEmail(email);
         if (!user) throw new InvalidCredentialsError();
 
-        const rawToken = crypto.randomBytes(32).toString("hex");
-        const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
+        const { rawToken, tokenHash } = generateTokenPair();
+
         
         await this.passwordReset.createPasswordResetToken(user.id, tokenHash);
         await this.emailService.sendPasswordResetEmail(email, rawToken);
