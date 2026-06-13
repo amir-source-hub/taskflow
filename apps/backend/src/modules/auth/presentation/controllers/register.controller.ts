@@ -17,6 +17,7 @@ import { DrizzleUserRepository } from "../../infrastructure/repositories/Drizzle
 
 
 import { registerSchema, verifySchema, resetSchema, forgotSchema } from "../schemas";
+import { DrizzleSessionRepository } from "../../infrastructure/repositories/DrizzleSessionRepository";
 
 
 
@@ -26,8 +27,9 @@ const passwordReset = new DrizzlePasswordResetRepository();
 const emailVerification = new DrizzleEmailVerification();
 const jwtToken = new JwtTokenService();
 const emailService = new ResendEmailService();
+const sessionRepository = new DrizzleSessionRepository();
 
-const registerUseCase = new registerUserUseCase(userRepository, passwordHasher, emailVerification, emailService, jwtToken);
+const registerUseCase = new registerUserUseCase(userRepository, passwordHasher, emailVerification, emailService, jwtToken, sessionRepository);
 const verifyEmailUseCase = new VerifyEmailUseCase(emailVerification, userRepository);
 const resetPassword = new ResetPasswordUseCase(passwordReset, userRepository, passwordHasher);
 const forgotPassword = new ForgotPasswordUseCase(userRepository, passwordReset, emailService);
@@ -38,7 +40,9 @@ export const authController = {
         const parsed = registerSchema.safeParse(req.body);
         if (!parsed.success) throw new ValidationError(parsed.error.issues[0].message);
 
-        const result = await registerUseCase.execute(parsed.data);
+        const userAgent = req.headers["user-agent"];
+        const ipAddress = req.ip;
+        const result = await registerUseCase.execute(parsed.data, userAgent, ipAddress);
 
         ApiResponse.created(res, result, "Registration successful. Please verify your email.");
     }),

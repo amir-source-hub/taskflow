@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { IEmailService, IPasswordHasher, ITokenService, IUserRepository, TokenPayload } from "../../infrastructure/interfaces";
+import { IEmailService, IPasswordHasher, ISessionRepository, ITokenService, IUserRepository, TokenPayload } from "../../infrastructure/interfaces";
 import { RegisterDTO, RegisterResult } from "../dto/RegisterDTO";
 import { EmailAlreadyExistsError } from "../../infrastructure/errors/AuthErrors.errors";
 import { IEmailVerification } from "../../infrastructure/interfaces/IEmailVerification";
@@ -12,8 +12,9 @@ export class registerUserUseCase  {
         private readonly emailVerification : IEmailVerification,
         private readonly emailService : IEmailService,
         private readonly tokenService : ITokenService,
+        private readonly sessionRepository : ISessionRepository,
     ) {}
-    async execute(dto: RegisterDTO) : Promise<RegisterResult> {
+    async execute(dto: RegisterDTO, userAgent?: string, ipAddress?: string) : Promise<RegisterResult> {
         const email = dto.email.toLowerCase().trim();
 
         const existing = await this.userRepository.findByEmail(email);
@@ -32,6 +33,9 @@ export class registerUserUseCase  {
         // JWT tokens
         const accessToken  = this.tokenService.generateAccessToken({ userId: user.id, email: user.email });
         const refreshToken = this.tokenService.generateRefreshToken({ userId: user.id, email: user.email });
+
+        const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
+        await this.sessionRepository.createSession(user.id, refreshTokenHash, userAgent, ipAddress);
 
 
         return {
