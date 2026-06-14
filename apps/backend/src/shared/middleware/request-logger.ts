@@ -6,7 +6,9 @@ export function requestLogger(req: Request, res: Response, next: NextFunction): 
    
     res.on("finish", () => {
         const duration = Date.now() - start;
-        logger.info(`${req.method} ${req.originalUrl} ${res.statusCode} - ${duration}ms`);
+        logger.info(`${req.method} ${req.originalUrl} ${res.statusCode} - ${duration}ms`, {
+            requestId: req.requestId,
+        });
     });
 
     next();

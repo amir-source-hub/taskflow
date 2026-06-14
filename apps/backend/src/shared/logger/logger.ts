@@ -6,7 +6,10 @@ const { combine, timestamp, colorize, printf } = format;
 const logFormat = combine(
   timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
   colorize(),
-  printf(({ timestamp, level, message }) => `[${timestamp}] ${level}: ${message}`)
+  printf(({ timestamp, level, message, requestId }) => {
+    const reqIdStr = requestId ? ` [${requestId}]` : "";
+    return `[${timestamp}] ${level}${reqIdStr}: ${message}`;
+  })
 );
 
 const levels =  {

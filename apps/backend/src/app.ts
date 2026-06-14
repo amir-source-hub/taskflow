@@ -10,12 +10,14 @@ import { config } from "./config";
 import authRouter from "./modules/auth/presentation/routes/auth.routes"
 import healthRoutes from "./modules/health/presentation/health.routes"
 import passport from "passport";
+import { requestId } from "./shared/middleware/requestId";
 
 // Create App
 const app: Application = express();
 
 
 // Middlewares
+app.use(requestId);
 app.use(requestLogger);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true})); 
