@@ -6,11 +6,11 @@ import { InvalidTokenError } from "../errors/AuthErrors.errors";
 export class JwtTokenService implements ITokenService {
     
     generateAccessToken(payload: TokenPayload): string {
-        return jwt.sign(payload, config.jwt.accessSecret, { expiresIn : "15m"});
+        return jwt.sign(payload, config.jwt.accessSecret, { expiresIn : config.jwt.accessExpire as any});
     }
-
+    
     generateRefreshToken(payload: TokenPayload): string {
-        return jwt.sign(payload, config.jwt.refreshSecret, { expiresIn : "7d"});
+        return jwt.sign(payload, config.jwt.refreshSecret, { expiresIn : config.jwt.refreshExpire as any});
     }
 
     verifyAccessToken(token: string): TokenPayload {

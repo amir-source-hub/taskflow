@@ -2,7 +2,7 @@ import { hashToken } from "../../../../shared/crypto";
 import { logger } from "../../../../shared/logger";
 import { EmailNotVerifiedError, InvalidCredentialsError } from "../../infrastructure/errors/AuthErrors.errors";
 import { IPasswordHasher, ISessionRepository, ITokenService, IUserRepository } from "../../infrastructure/interfaces";
-import { LoginDTO, LoginResult } from "../dto/LoginDTO";
+import { LoginDTO, LoginResult } from "../dto";
 
 export class LoginUseCase {
     constructor (

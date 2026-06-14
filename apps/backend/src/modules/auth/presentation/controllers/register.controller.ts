@@ -4,7 +4,7 @@ import { ValidationError } from "../../../../shared/errors";
 import { asyncHandler } from "../../../../shared/middleware/async-hanlder.middleware";
 import { ApiResponse } from "../../../../shared/utils/ApiResponse";
 
-import { registerUserUseCase, VerifyEmailUseCase, ResetPasswordUseCase, ForgotPasswordUseCase, LoginUseCase } from "../../application/use-cases";
+import { registerUserUseCase, VerifyEmailUseCase, ResetPasswordUseCase, ForgotPasswordUseCase, LoginUseCase, LogoutUseCase, GetCurrentUserUseCase, ResendVerificationEmailUseCase } from "../../application/use-cases";
 
 import { BcryptPasswordHasher } from "../../infrastructure/providers/BcryptPasswordHasher";
 import { JwtTokenService } from "../../infrastructure/providers/JwtTokenService";
@@ -14,7 +14,12 @@ import { ResendEmailService } from "../../infrastructure/services/ResendEmailSer
 import { DrizzleEmailVerification, DrizzleSessionRepository, DrizzlePasswordResetRepository, DrizzleUserRepository } from "../../infrastructure/repositories";
 
 
-import { registerSchema, verifySchema, resetSchema, forgotSchema, loginSchema } from "../schemas";
+import { registerSchema, verifySchema, resetSchema, forgotSchema, loginSchema, refreshTokenSchema, logoutSchema } from "../schemas";
+import { RefreshTokenUseCase } from "../../application/use-cases/RefreshTokenUseCase";
+import { safeParse } from "zod";
+import { parse } from "node:path";
+import { AuthenticatedRequest } from "../middleware/authenticate";
+import { resendVerificationSchema } from "../schemas/resendVerification";
 
 
 
@@ -30,7 +35,11 @@ const registerUseCase = new registerUserUseCase(userRepository, passwordHasher, 
 const verifyEmailUseCase = new VerifyEmailUseCase(emailVerification, userRepository);
 const resetPassword = new ResetPasswordUseCase(passwordReset, userRepository, passwordHasher);
 const forgotPassword = new ForgotPasswordUseCase(userRepository, passwordReset, emailService);
-const loginUseCase = new LoginUseCase(userRepository, passwordHasher, jwtToken, sessionRepository)
+const loginUseCase = new LoginUseCase(userRepository, passwordHasher, jwtToken, sessionRepository);
+const refreshTokenUseCase = new RefreshTokenUseCase(userRepository, jwtToken, sessionRepository);
+const logoutUseCase = new LogoutUseCase(sessionRepository);
+const getCurrentUserUseCase = new GetCurrentUserUseCase(userRepository);
+const resendVerificationUseCase = new ResendVerificationEmailUseCase(userRepository, emailService, emailVerification);
 
 export const authController = {
     register : asyncHandler( async(req: Request, res:Response) => {
@@ -80,5 +89,37 @@ export const authController = {
         const loginResult = await loginUseCase.login(parsed.data, userAgent, ipAddress);
 
         ApiResponse.success(res, loginResult, "Login successful.");
-    })
+    }),
+
+    refreshToken : asyncHandler(async(req: Request, res:Response) => {
+        const parsed = refreshTokenSchema.safeParse(req.body);
+        if (!parsed.success) throw new ValidationError(parsed.error.issues[0].message);
+        const userAgent = req.headers["user-agent"];
+        const ipAddress = req.ip;
+        const result = await refreshTokenUseCase.refresh(parsed.data, userAgent, ipAddress );
+
+        ApiResponse.success(res, result, "Tokens refreshed.");
+    }),
+
+    logout: asyncHandler(async(req: Request, res:Response) => {
+        const parsed = logoutSchema.safeParse(req.body);
+        if (!parsed.success) throw new ValidationError(parsed.error.issues[0].message);
+
+        const authRequest = req as AuthenticatedRequest;
+        await logoutUseCase.logout(parsed.data, authRequest.userId);
+        ApiResponse.success(res, null, "Logged out successfully.");
+    }),
+
+    me: asyncHandler(async (req: Request, res: Response) => {
+        const authReq = req as AuthenticatedRequest;
+        const user = await getCurrentUserUseCase.me(authReq.userId);
+        ApiResponse.success(res, user, "user found");
+    }),
+
+    resend: asyncHandler(async(req: Request, res:Response) => {
+        const parsed = resendVerificationSchema.safeParse(req.body);
+        if (!parsed.success) throw new ValidationError(parsed.error.issues[0].message);
+        await resendVerificationUseCase.resend(parsed.data);
+        ApiResponse.success(res, null, "If that email exists and is unverified, a new link has been sent.");
+    }),
 } 
