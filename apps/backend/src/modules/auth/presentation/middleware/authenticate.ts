@@ -11,14 +11,11 @@ export interface AuthenticatedRequest extends Request {
 
 export function authenticate(req: Request, res: Response, next: NextFunction): void {
     const authHeader = req.headers.authorization;
-    console.log("🚀 ~ authenticate ~ authHeader:", authHeader)
     if (!authHeader?.startsWith("Bearer ")) throw new InvalidTokenError();
 
     
     const token = authHeader.split(" ")[1];    
-    console.log("🚀 ~ authenticate ~ token:", token);
     const payload = tokenService.verifyAccessToken(token);
-    console.log("🚀 ~ authenticate ~ payload:", payload);
 
     (req as AuthenticatedRequest).userId = payload.userId;
     (req as AuthenticatedRequest).email = payload.email;

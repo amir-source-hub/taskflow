@@ -9,6 +9,7 @@ export const errorHandler = (err : Error, req: Request, res: Response, next: Nex
     // log the error
     logger.error(`${err.name}: ${err.message}`, { 
         stack: err.stack,
+        cause: (err as any).cause?.message,
         path: req.path,
         method: req.method 
     });

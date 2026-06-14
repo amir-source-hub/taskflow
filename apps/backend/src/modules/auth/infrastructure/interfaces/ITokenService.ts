@@ -7,5 +7,6 @@ export interface ITokenService {
 
 export interface TokenPayload {
     userId: string,
-    email: string
+    email: string,
+    jti?: string;
 }

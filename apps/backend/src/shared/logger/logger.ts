@@ -6,11 +6,12 @@ const { combine, timestamp, colorize, printf } = format;
 const logFormat = combine(
   timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
   colorize(),
-  printf(({ timestamp, level, message, requestId }) => {
+  printf(({ timestamp, level, message, requestId, ...meta }) => {
     const reqIdStr = requestId ? ` [${requestId}]` : "";
+    // const metaStr  = Object.keys(meta).length ? ` ${JSON.stringify(meta)}` : "";
     return `[${timestamp}] ${level}${reqIdStr}: ${message}`;
-  })
-);
+    })
+);  
 
 const levels =  {
     error: 0,

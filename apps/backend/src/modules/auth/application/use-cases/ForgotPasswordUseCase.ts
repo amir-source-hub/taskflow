@@ -1,9 +1,7 @@
 import { generateTokenPair } from "../../../../shared/crypto";
 import { logger } from "../../../../shared/logger";
-import { InvalidCredentialsError } from "../../infrastructure/errors/AuthErrors.errors";
 import { IEmailService, IPasswordReset, IUserRepository } from "../../infrastructure/interfaces";
 import { ForgotPasswordDTO } from "../dto";
-import crypto from "crypto"
 
 export class ForgotPasswordUseCase {
     constructor (
@@ -14,7 +12,8 @@ export class ForgotPasswordUseCase {
     async forgot(dto: ForgotPasswordDTO) : Promise<void> {
         const email = dto.email.toLowerCase().trim();
         const user  = await this.userRepository.findByEmail(email);
-        if (!user) throw new InvalidCredentialsError();
+        // Don't reveal whether the email exists
+        if (!user) return
 
         const { rawToken, tokenHash } = generateTokenPair();
 

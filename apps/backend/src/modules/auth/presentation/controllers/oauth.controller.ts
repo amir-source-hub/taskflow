@@ -14,7 +14,6 @@ const oauthLoginUseCase = new OAuthLoginUseCase(userRepository, tokenService, se
 export const oauthController = {
     handleCallback : asyncHandler(async(req:Request, res: Response) => {
         
-        console.log("🚀 ~ req.user:", req.user)
         const profile = req.user as OAuthProfile;
         const result = await oauthLoginUseCase.OAuthLogin(profile, req.headers["user-agent"], req.ip);
         ApiResponse.success(res, result, result.isNewUser ? "Account created." : "Login successful.");

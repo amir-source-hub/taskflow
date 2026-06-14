@@ -11,7 +11,6 @@ export class OAuthLoginUseCase {
 
     async OAuthLogin(profile: OAuthProfile, userAgent?: string, ipAddress?: string): Promise<OAuthLoginResult> {
         let user = await this.userRepository.findByEmail(profile.email);
-        console.log("🚀 ~ OAuthLoginUseCase ~ OAuthLogin ~ user:", user)
         let isNewUser = false;
         
         if (!user) {
