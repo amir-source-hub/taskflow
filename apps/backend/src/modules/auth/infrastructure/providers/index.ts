@@ -1,2 +1,5 @@
 export * from "./BcryptPasswordHasher"
 export * from "./JwtTokenService"
+export * from "./GoogleOAuthProvider"
+export * from "./GitHubOAuthProvider"
+export * from "./passport"

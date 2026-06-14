@@ -8,6 +8,7 @@ import { asyncHandler } from "./shared/middleware/async-hanlder.middleware";
 
 import authRouter from "./modules/auth/presentation/routes/auth.routes"
 import healthRoutes from "./modules/health/presentation/health.routes"
+import passport from "passport";
 
 // Create App
 const app: Application = express();
@@ -17,7 +18,7 @@ const app: Application = express();
 app.use(requestLogger);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true})); 
-
+app.use(passport.initialize());
 
 // Routes
 // app.get("/api/v1/error-test", asyncHandler(async (req, res) => {throw new NotFoundError();}))

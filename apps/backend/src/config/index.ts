@@ -22,6 +22,18 @@ export const config = {
     },
     email : {
         resendApiKey : env.RESEND_API_KEY,
-    }
-    // redis, email 
+    },
+    oauth:{
+        google: {
+            clientId:     env.GOOGLE_CLIENT_ID,
+            clientSecret: env.GOOGLE_CLIENT_SECRET,
+            callbackUrl:  `${env.OAUTH_CALLBACK_URL}/google/callback`,
+        },
+        github: {
+            clientId:     env.GITHUB_CLIENT_ID,
+            clientSecret: env.GITHUB_CLIENT_SECRET,
+            callbackUrl:  `${env.OAUTH_CALLBACK_URL}/github/callback`,
+        },
+    },
+    // redis 
 } as const;
