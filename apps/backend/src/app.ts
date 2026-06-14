@@ -11,6 +11,8 @@ import authRouter from "./modules/auth/presentation/routes/auth.routes"
 import healthRoutes from "./modules/health/presentation/health.routes"
 import passport from "passport";
 import { requestId } from "./shared/middleware/requestId";
+import { swaggerDocs } from "./config/swagger";
+import swaggerUi from "swagger-ui-express";
 
 // Create App
 const app: Application = express();
@@ -27,6 +29,13 @@ app.use(helmet());
 app.use(cors({
   origin: config.server.clientUrl,
   credentials: true,
+}));
+
+
+// Swagger docs
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocs, {
+  customCss: ".swagger-ui .topbar { display: none }",
+  customSiteTitle: "TaskFlow AI API Docs",
 }));
 
 
