@@ -1,10 +1,10 @@
 import express, { Application, Request, Response, NextFunction } from "express";
 
-import { requestLogger } from "./shared/middleware/request-logger.middleware";
-import { errorHandler } from "./shared/middleware/error-handler.middleware";
+import { requestLogger } from "./shared/middleware/request-logger";
+import { errorHandler } from "./shared/middleware/error-handler";
 
 import { NotFoundError } from "./shared/errors";
-import { asyncHandler } from "./shared/middleware/async-hanlder.middleware";
+import { asyncHandler } from "./shared/middleware/async-hanlder";
 
 import authRouter from "./modules/auth/presentation/routes/auth.routes"
 import healthRoutes from "./modules/health/presentation/health.routes"

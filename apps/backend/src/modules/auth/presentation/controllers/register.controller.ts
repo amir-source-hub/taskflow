@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 
 import { ValidationError } from "../../../../shared/errors";
-import { asyncHandler } from "../../../../shared/middleware/async-hanlder.middleware";
+import { asyncHandler } from "../../../../shared/middleware/async-hanlder";
 import { ApiResponse } from "../../../../shared/utils/ApiResponse";
 
 import { registerUserUseCase, VerifyEmailUseCase, ResetPasswordUseCase, ForgotPasswordUseCase, LoginUseCase, LogoutUseCase, GetCurrentUserUseCase, ResendVerificationEmailUseCase } from "../../application/use-cases";

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { asyncHandler } from "../../../../shared/middleware/async-hanlder.middleware";
+import { asyncHandler } from "../../../../shared/middleware/async-hanlder";
 import { OAuthLoginUseCase } from "../../application/use-cases";
 import { JwtTokenService } from "../../infrastructure/providers";
 import { DrizzleSessionRepository, DrizzleUserRepository } from "../../infrastructure/repositories";
