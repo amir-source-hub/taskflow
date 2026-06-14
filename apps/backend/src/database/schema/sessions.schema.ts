@@ -7,6 +7,7 @@ export const sessions = pgTable("sessions", {
   refreshTokenHash: varchar("refresh_token_hash", { length: 255 }).notNull(),
   userAgent:        varchar("user_agent", { length: 500 }),
   ipAddress:        varchar("ip_address", { length: 45 }),
+  lastUsedAt:       timestamp("last_used_at").notNull().defaultNow(),
   expiresAt:        timestamp("expires_at").notNull(),
   createdAt:        timestamp("created_at").notNull().defaultNow(),
 });

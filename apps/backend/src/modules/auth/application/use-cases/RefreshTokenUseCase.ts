@@ -26,6 +26,8 @@ export class RefreshTokenUseCase {
             throw new InvalidTokenError();
         }
 
+        await this.sessionRepository.updateLastUsed(session.id);
+        
         const user = await this.userRepository.findById(payload.userId);
         if (!user || user.deletedAt) throw new InvalidTokenError();
 

@@ -23,6 +23,18 @@ export class DrizzleSessionRepository implements ISessionRepository {
         return result[0];
     }
 
+    async findAllByUserId(userId: string): Promise<Session[]> {
+        return db.select().from(sessions).where(eq(sessions.userId, userId));
+    }
+
+    async updateLastUsed(id: string): Promise<void> {
+        await db.update(sessions).set( {lastUsedAt: new Date()}).where(eq(sessions.id, id));
+    }
+
+    async deleteById(id: string): Promise<void> {
+        await db.delete(sessions).where(eq(sessions.id, id));
+    }
+    
     async deleteByRefreshTokenHash(refreshTokenHash: string): Promise<void> {
         await db.delete(sessions).where(eq(sessions.refreshTokenHash, refreshTokenHash));
     }
