@@ -13,6 +13,10 @@ import ProtectedRoute from './ProtectedRoute';
 import TasksPage from '@/pages/TasksPage';
 import ProjectsPage from '@/pages/ProjectsPage';
 
+
+import AuthLayout from '@/layouts/AuthLayout';
+import DashboardLayout from '@/layouts/DashboardLayout';
+
 export default function AppRouter() {
     return (
     <BrowserRouter>
@@ -26,15 +30,19 @@ export default function AppRouter() {
             
             {/* Guest only — redirect to dashboard if already logged in */}
             <Route element={<GuestRoute />}>
-                <Route path={paths.register} element={<RegisterPage />} />
-                <Route path={paths.login} element={<LoginPage />} />
+                <Route element={<AuthLayout />} >
+                    <Route path={paths.register} element={<RegisterPage />} />
+                    <Route path={paths.login} element={<LoginPage />} />
+                </Route>
             </Route>
 
             {/* Protected — redirect to login if not authenticated */}
             <Route element={<ProtectedRoute />}>
-                <Route path={paths.dashboard} element={<DashboardPage />} />
-                <Route path={paths.tasks} element={<TasksPage />} />
-                <Route path={paths.projects} element={<ProjectsPage />} />
+                <Route element={<DashboardLayout />}>
+                    <Route path={paths.dashboard} element={<DashboardPage />} />
+                    <Route path={paths.tasks} element={<TasksPage />} />
+                    <Route path={paths.projects} element={<ProjectsPage />} />
+                </Route>
             </Route>
         </Routes>
     </BrowserRouter>
