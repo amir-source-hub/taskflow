@@ -9,7 +9,7 @@ import ForgotPasswordPage from "@/pages/ForgotPasswordPage"
 import DashboardPage from "@/pages/DashboardPage"
 import VerifyEmailPage from "@/pages/VerifyEmailPage"
 import GuestRoute from './GuestRoute';
-import ProtectedRoute from './ProtectedRoute';
+// import ProtectedRoute from './ProtectedRoute';
 import TasksPage from '@/pages/TasksPage';
 import ProjectsPage from '@/pages/ProjectsPage';
 
@@ -37,13 +37,13 @@ export default function AppRouter() {
             </Route>
 
             {/* Protected — redirect to login if not authenticated */}
-            <Route element={<ProtectedRoute />}>
+            {/* <Route element={<ProtectedRoute />}> */}
                 <Route element={<DashboardLayout />}>
                     <Route path={paths.dashboard} element={<DashboardPage />} />
                     <Route path={paths.tasks} element={<TasksPage />} />
                     <Route path={paths.projects} element={<ProjectsPage />} />
                 </Route>
-            </Route>
+            {/* </Route> */}
         </Routes>
     </BrowserRouter>
     )
