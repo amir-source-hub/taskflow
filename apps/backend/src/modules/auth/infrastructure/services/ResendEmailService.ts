@@ -7,7 +7,7 @@ const resend = new Resend(config.email.resendApiKey);
 
 export class ResendEmailService implements IEmailService {
     async sendVerificationEmail(to: string, token: string): Promise<void> {
-        const verificationUrl = `${config.server.clientUrl}/api/v1/auth/verify-email?token=${token}`;
+        const verificationUrl = `${config.server.clientUrl}/verify-email?token=${token}`;
 
         await resend.emails.send({
             from:    "onboarding@resend.dev",
@@ -18,7 +18,7 @@ export class ResendEmailService implements IEmailService {
     }
 
     async sendPasswordResetEmail(to: string, token: string): Promise<void> {
-        const resetUrl = `${config.server.clientUrl}/api/v1/auth/reset-password?token=${token}`;
+        const resetUrl = `${config.server.clientUrl}/reset-password?token=${token}`;
         await resend.emails.send({
             from:    "onboarding@resend.dev",
             to,
