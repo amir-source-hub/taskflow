@@ -12,10 +12,17 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeContextProvider({children} : {children: ReactNode}) {
-    const [mode, setMode] = useState<ThemeMode>('light');
+    const [mode, setMode] = useState<ThemeMode>(() => {
+        const stored = localStorage.getItem('themeMode');
+        return (stored === 'dark' || stored === 'light') ? stored : 'light';
+    });
 
     const toggleTheme = () =>
-        setMode((prev) => (prev === 'light' ? 'dark' : 'light'));
+        setMode((prev) => {
+            const next = prev === 'light' ? 'dark' : 'light';
+            localStorage.setItem('themeMode', next);
+            return next;
+        });
 
     const theme = useMemo(() => (mode === 'light' ? lightTheme : darkTheme), [mode]);
 

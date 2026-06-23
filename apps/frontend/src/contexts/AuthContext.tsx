@@ -9,7 +9,9 @@ interface AuthContextValue {
     isAuthenticated: boolean,
     loading: boolean,
     login: (email: string, password: string) => Promise<void>,
-    logout: () => Promise<void>
+    register: (name: string, email: string, password: string) => Promise<void>,
+    logout: () => Promise<void>,
+    setUserFromOAuth: (user: AuthUser) => void; 
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -44,21 +46,30 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
         setUser(reponse.user);
     }, []);
 
+    const register = useCallback(async (name: string, email: string, password: string) => {
+        await authService.register(name, email, password);
+        // setUser(response.user)
+    },[]);
+
     const logout = useCallback(async () => {
         const refreshToken = localStorage.getItem('refreshToken') ?? '';
         await authService.logout(refreshToken);
         setUser(null);
     }, []);
 
+    const setUserFromOAuth = useCallback((oauthUser: AuthUser) => {
+        setUser(oauthUser);
+    }, []);
 
     const value: AuthContextValue = {
         user, 
         isAuthenticated: !!user,
         loading,
         login,
-        logout
+        register,
+        logout,
+        setUserFromOAuth
     };
-
 
     return (
         <AuthContext.Provider value={value}>
