@@ -66,7 +66,7 @@ export default function AuthLayout() {
                 <Paper elevation={0} 
                     sx={{
                         width: '100%',
-                        maxWidth: 420,
+                        maxWidth: 440,
                         p: {xs:3, sm:4},
                         borderRadius: 3,
                         border: '1px solid',
