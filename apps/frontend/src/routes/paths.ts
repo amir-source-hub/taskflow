@@ -3,10 +3,10 @@ export const paths = {
     login: "/login",
     logout: "/logout",
     register: "/register",
+    oauthCallback:  '/oauth/callback',
     verifyEmail: "/verify-email",
     forgotPassword: "/forgot-password",
     resetPassword: "/reset-password",
-    resendVerificationEmail: "/resend-verification",
     dashboard: "/dashboard",
     tasks: "/tasks",
     projects: "/projects"

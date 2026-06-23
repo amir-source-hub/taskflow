@@ -16,6 +16,7 @@ import ProjectsPage from '@/pages/ProjectsPage';
 
 import AuthLayout from '@/layouts/AuthLayout';
 import DashboardLayout from '@/layouts/DashboardLayout';
+import OAuthCallbackPage from '@/pages/OAuthCallbackPage';
 
 export default function AppRouter() {
     return (
@@ -24,15 +25,17 @@ export default function AppRouter() {
 
             {/* public routes */}
             <Route path={paths.home} element={<HomePage />} />
-            <Route path={paths.verifyEmail} element={<VerifyEmailPage />} />
-            <Route path={paths.forgotPassword} element={<ForgotPasswordPage />} />
-            <Route path={paths.resetPassword} element={<ResetPasswordPage />} />
-            
+
+
             {/* Guest only — redirect to dashboard if already logged in */}
             <Route element={<GuestRoute />}>
                 <Route element={<AuthLayout />} >
                     <Route path={paths.register} element={<RegisterPage />} />
                     <Route path={paths.login} element={<LoginPage />} />
+                    <Route path={paths.verifyEmail} element={<VerifyEmailPage />} />
+                    <Route path={paths.forgotPassword} element={<ForgotPasswordPage />} />
+                    <Route path={paths.resetPassword} element={<ResetPasswordPage />} />
+                    <Route path={paths.oauthCallback} element={<OAuthCallbackPage />} />
                 </Route>
             </Route>
 
