@@ -16,7 +16,13 @@ export const oauthController = {
         
         const profile = req.user as OAuthProfile;
         const result = await oauthLoginUseCase.OAuthLogin(profile, req.headers["user-agent"], req.ip);
-        ApiResponse.success(res, result, result.isNewUser ? "Account created." : "Login successful.");
+        // ApiResponse.success(res, result, result.isNewUser ? "Account created." : "Login successful.");
+        const params = new URLSearchParams({
+          accessToken: result.accessToken,
+          refreshToken: result.refreshToken,
+          isNewUser: String(result.isNewUser),
+        });
+        res.redirect(`${process.env.CLIENT_URL}/oauth/callback?${params.toString()}`);
     }),
 
     handleFailure: (_req: Request, res: Response) => {
