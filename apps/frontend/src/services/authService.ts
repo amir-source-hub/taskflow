@@ -27,7 +27,7 @@ const authService = {
     },
 
     async me(): Promise<AuthUser> {
-        const { data } = await apiClient.get('/me');
+        const { data } = await apiClient.get('/auth/me');
         return data.data;
     },
 
@@ -35,8 +35,8 @@ const authService = {
         await apiClient.post('/auth/forgot-password', { email });
     },
 
-    async resetPassword(token: string, newPassword: string): Promise<void> {
-        await apiClient.post('/auth/reset-password', { token, newPassword})
+    async resetPassword(token: string, password: string): Promise<void> {
+        await apiClient.post('/auth/reset-password', { token, password})
     },
 
     async verifyEmail(token: string): Promise<void> {
