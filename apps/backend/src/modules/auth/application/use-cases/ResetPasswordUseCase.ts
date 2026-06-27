@@ -1,6 +1,4 @@
 
-import crypto from "crypto";
-import { User } from "../../../../database/schema";
 import { InvalidTokenError } from "../../infrastructure/errors/AuthErrors.errors";
 import { IPasswordHasher, IUserRepository, IPasswordReset } from "../../infrastructure/interfaces";
 import { ResetPasswordDTO } from "../dto";

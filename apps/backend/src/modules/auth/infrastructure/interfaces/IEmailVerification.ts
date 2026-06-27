@@ -1,4 +1,4 @@
-import { EmailVerificationToken, PasswordResetToken } from "../../../../database/schema";
+import { EmailVerificationToken } from "../../../../database/schema";
 
 
 export interface IEmailVerification {

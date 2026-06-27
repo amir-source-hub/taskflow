@@ -1,6 +1,5 @@
 import request from "supertest";
 import app from "../../../app";
-import { closeDatabase } from "../../../database/connection";
 
 describe("Auth", () => {
   const testUser = {

@@ -4,7 +4,6 @@ import { OAuthLoginUseCase } from "../../application/use-cases";
 import { JwtTokenService } from "../../infrastructure/providers";
 import { DrizzleSessionRepository, DrizzleUserRepository } from "../../infrastructure/repositories";
 import { OAuthProfile } from "../../infrastructure/interfaces";
-import { ApiResponse } from "../../../../shared/utils/ApiResponse";
 
 const userRepository = new DrizzleUserRepository();
 const tokenService = new JwtTokenService();

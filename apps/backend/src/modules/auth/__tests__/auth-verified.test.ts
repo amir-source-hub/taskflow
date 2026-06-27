@@ -1,7 +1,7 @@
 import request from "supertest";
 import { eq } from "drizzle-orm";
 import app from "../../../app";
-import { db, closeDatabase } from "../../../database/connection";
+import { db } from "../../../database/connection";
 import { users } from "../../../database/schema";
 
 describe("Auth — verified user flow", () => {

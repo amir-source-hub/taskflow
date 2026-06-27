@@ -4,24 +4,13 @@ import { ValidationError } from "../../../../shared/errors";
 import { asyncHandler } from "../../../../shared/middleware/async-hanlder";
 import { ApiResponse } from "../../../../shared/utils/ApiResponse";
 
-import { registerUserUseCase, VerifyEmailUseCase, ResetPasswordUseCase, ForgotPasswordUseCase, LoginUseCase, LogoutUseCase, GetCurrentUserUseCase, ResendVerificationEmailUseCase } from "../../application/use-cases";
-
-import { BcryptPasswordHasher } from "../../infrastructure/providers/BcryptPasswordHasher";
-import { JwtTokenService } from "../../infrastructure/providers/JwtTokenService";
-
+import { registerUserUseCase, VerifyEmailUseCase, ResetPasswordUseCase, ForgotPasswordUseCase, LoginUseCase, LogoutUseCase, GetCurrentUserUseCase, ResendVerificationEmailUseCase, RefreshTokenUseCase } from "../../application/use-cases";
+import { BcryptPasswordHasher, JwtTokenService } from "../../infrastructure/providers";
 import { ResendEmailService } from "../../infrastructure/services/ResendEmailService";
-
 import { DrizzleEmailVerification, DrizzleSessionRepository, DrizzlePasswordResetRepository, DrizzleUserRepository } from "../../infrastructure/repositories";
+import { registerSchema, verifySchema, resetSchema, forgotSchema, loginSchema, refreshTokenSchema, logoutSchema, resendVerificationSchema } from "../schemas";
 
-
-import { registerSchema, verifySchema, resetSchema, forgotSchema, loginSchema, refreshTokenSchema, logoutSchema } from "../schemas";
-import { RefreshTokenUseCase } from "../../application/use-cases/RefreshTokenUseCase";
-import { safeParse } from "zod";
-import { parse } from "node:path";
 import { AuthenticatedRequest } from "../middleware/authenticate";
-import { resendVerificationSchema } from "../schemas/resendVerification";
-
-
 
 const userRepository = new DrizzleUserRepository();
 const passwordHasher = new BcryptPasswordHasher();

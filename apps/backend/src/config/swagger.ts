@@ -1,5 +1,4 @@
 import swaggerJsDoc from "swagger-jsdoc";
-import swaggerUi from "swagger-ui-express";
 import { config } from "../config";
 
 const swaggerOptions = {

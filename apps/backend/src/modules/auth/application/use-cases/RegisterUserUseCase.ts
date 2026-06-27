@@ -1,4 +1,3 @@
-import crypto from "crypto";
 import { IEmailService, IPasswordHasher, ISessionRepository, ITokenService, IUserRepository, TokenPayload } from "../../infrastructure/interfaces";
 import { RegisterDTO, RegisterResult } from "../dto/RegisterDTO";
 import { EmailAlreadyExistsError } from "../../infrastructure/errors/AuthErrors.errors";

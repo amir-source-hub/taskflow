@@ -1,4 +1,4 @@
-import { EmailVerificationToken, PasswordResetToken } from "../../../../database/schema";
+import { PasswordResetToken } from "../../../../database/schema";
 
 
 export interface IPasswordReset {

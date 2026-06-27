@@ -1,6 +1,4 @@
 
-import crypto from "crypto";
-import { User } from "../../../../database/schema";
 import { IEmailVerification } from "../../infrastructure/interfaces/IEmailVerification";
 import { InvalidTokenError } from "../../infrastructure/errors/AuthErrors.errors";
 import { IUserRepository } from "../../infrastructure/interfaces";

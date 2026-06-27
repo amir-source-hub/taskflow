@@ -1,5 +1,3 @@
-
-import { email } from "zod";
 import { env } from "./env";
 
 export const config = {
