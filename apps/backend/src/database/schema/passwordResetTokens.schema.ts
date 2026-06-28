@@ -1,4 +1,4 @@
-import { pgTable, uuid, primaryKey, varchar, timestamp } from "drizzle-orm/pg-core"
+import { pgTable, uuid, varchar, timestamp } from "drizzle-orm/pg-core"
 import { users } from "./users.schema"
 
 export const passwordResetTokens = pgTable("password_reset_tokens", {
